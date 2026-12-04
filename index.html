@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Kabul Stores Database — Hosted Copy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f4f6f3;
+        --surface: #ffffff;
+        --surface2: #eef3ee;
+        --ink: #16211b;
+        --muted: #5c6d63;
+        --line: #d9e2da;
+        --brand: #0b6b4f;
+        --brand-ink: #ffffff;
+        --brand-soft: #e2f1e9;
+        --accent: #c77400;
+        --accent-soft: #fdf0dd;
+        --danger: #b3261e;
+        --danger-soft: #fbe9e7;
+        --ok: #0b6b4f;
+        --shadow: 0 1px 2px rgba(16,33,27,.06), 0 8px 24px rgba(16,33,27,.07);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1512;
+          --surface: #17211c;
+          --surface2: #1e2b24;
+          --ink: #e8f0ea;
+          --muted: #9db3a6;
+          --line: #2c3d33;
+          --brand: #2fbf8f;
+          --brand-ink: #06231a;
+          --brand-soft: #123528;
+          --accent: #e8a33d;
+          --accent-soft: #3a2a10;
+          --danger: #f08a80;
+          --danger-soft: #3d1a16;
+          --ok: #2fbf8f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px; line-height: 1.5;
+      }
+      a { color: var(--brand); }
+      img { max-width: 100%; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--surface); border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .brandmark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.06rem; cursor: pointer; }
+      .brandmark svg { flex: none; }
+      .topbar .spacer { flex: 1; }
+      .topbtn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px; min-height: 2.25rem;
+      }
+      .topbtn:hover { border-color: var(--brand); color: var(--brand); }
+      .topbtn.solid { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+      .topbtn.solid:hover { color: var(--brand-ink); filter: brightness(1.07); }
+      .langswitch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .langswitch button {
+        border: 0; background: var(--surface); color: var(--muted); font: inherit; font-size: .88rem; font-weight: 700;
+        padding: 6px 12px; cursor: pointer; min-height: 2.25rem;
+      }
+      .langswitch button.on { background: var(--brand); color: var(--brand-ink); }
+      .bellwrap { position: relative; }
+      .badge {
+        position: absolute; top: -6px; inset-inline-end: -6px; min-width: 20px; height: 20px;
+        background: var(--danger); color: #fff; border-radius: 999px; font-size: .72rem; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+      }
+      @media (prefers-color-scheme: dark) { .badge { color: #2b0d0a; } }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 90px; }
+      .note-line { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
+
+      h1.page { font-size: 1.55rem; margin: 4px 0 4px; line-height: 1.25; }
+      .sub { color: var(--muted); margin: 0 0 18px; }
+      h2.sec { font-size: 1.15rem; margin: 26px 0 12px; }
+      h3.sec { font-size: 1rem; margin: 20px 0 10px; }
+
+      /* ---------- forms ---------- */
+      label.f { display: block; font-size: .86rem; font-weight: 600; margin: 0 0 5px; color: var(--ink); }
+      input.in, select.in, textarea.in {
+        width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+        color: var(--ink); font: inherit; font-size: .95rem; padding: 8px 11px;
+      }
+      textarea.in { min-height: 74px; resize: vertical; }
+      input.in:focus, select.in:focus, textarea.in:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+      .field { margin-bottom: 13px; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+      @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+      .btn {
+        border: 0; border-radius: 10px; background: var(--brand); color: var(--brand-ink);
+        font: inherit; font-weight: 700; padding: 9px 18px; cursor: pointer; min-height: 2.5rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+      }
+      .btn:hover { filter: brightness(1.07); }
+      .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+      .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+      .btn.ghost:hover { border-color: var(--brand); color: var(--brand); filter: none; }
+      .btn.warn { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.warn { color: #241703; } }
+      .btn.danger { background: var(--danger); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.danger { color: #2b0d0a; } }
+      .btn.sm { padding: 5px 12px; min-height: 2.1rem; font-size: .88rem; border-radius: 8px; }
+      .btn.block { width: 100%; }
+      .err { background: var(--danger-soft); color: var(--danger); border-radius: 10px; padding: 9px 12px; font-size: .9rem; margin-bottom: 12px; }
+      .okmsg { background: var(--brand-soft); color: var(--brand); border-radius: 10px; padding: 9px 12px; font-size: .9rem; margin-bottom: 12px; font-weight: 600; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+      .narrow { max-width: 480px; margin: 26px auto 0; }
+      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .seg button { border: 0; background: var(--surface); color: var(--muted); font: inherit; font-weight: 700; font-size: .9rem; padding: 7px 16px; cursor: pointer; min-height: 2.25rem; }
+      .seg button.on { background: var(--brand); color: var(--brand-ink); }
+      .photopick { display: flex; align-items: center; gap: 12px; }
+      .photopick img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+      .photopick .ph-empty { width: 64px; height: 64px; border-radius: 10px; border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.3rem; background: var(--surface2); }
+
+      /* ---------- directory ---------- */
+      .dirtools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+      .dirtools .search { flex: 1 1 240px; }
+      .storegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+      .storecard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); cursor: pointer; text-align: start; font: inherit; color: inherit; padding: 0; width: 100%; }
+      .storecard:hover { border-color: var(--brand); }
+      .storecard .pic { height: 130px; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; }
+      .storecard .pic img { width: 100%; height: 100%; object-fit: cover; }
+      .storecard .pic .initial { font-size: 2.4rem; font-weight: 800; color: var(--brand); }
+      .storecard .body { padding: 13px 15px 15px; }
+      .storecard .nm { font-weight: 800; font-size: 1.03rem; }
+      .storecard .meta { color: var(--muted); font-size: .87rem; margin-top: 2px; }
+      .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); border-radius: 999px; padding: 1px 9px; font-size: .76rem; font-weight: 700; }
+      .pill.amber { background: var(--accent-soft); color: var(--accent); }
+      .pill.grey { background: var(--surface2); color: var(--muted); }
+      .empty { text-align: center; padding: 46px 18px; color: var(--muted); }
+      .empty .big { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+      /* ---------- store page ---------- */
+      .storehead { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+      .storehead .pic { width: 92px; height: 92px; border-radius: 16px; object-fit: cover; border: 1px solid var(--line); flex: none; }
+      .storehead .pic-empty { width: 92px; height: 92px; border-radius: 16px; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; flex: none; }
+      .storehead h1 { margin: 0 0 3px; font-size: 1.5rem; line-height: 1.25; }
+      .storehead .meta { color: var(--muted); font-size: .92rem; }
+      .contactrow { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+      .catstrip {
+        display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 14px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .catstrip::-webkit-scrollbar { display: none; }
+      .catchip {
+        scroll-snap-align: start; flex: 0 0 108px; border: 2px solid var(--line); background: var(--surface);
+        border-radius: 14px; padding: 8px 8px 9px; cursor: pointer; font: inherit; color: inherit; text-align: center;
+      }
+      .catchip.on { border-color: var(--brand); background: var(--brand-soft); }
+      .catchip img, .catchip .catph { width: 100%; height: 62px; object-fit: cover; border-radius: 9px; display: block; }
+      .catchip .catph { background: var(--surface2); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; }
+      .catchip .cn { font-weight: 700; font-size: .88rem; margin-top: 7px; line-height: 1.3; }
+      .catchip .cc { color: var(--muted); font-size: .76rem; }
+      .prodgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 13px; }
+      @media (min-width: 720px) { .prodgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+      .prod { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .prod .pic { height: 128px; background: var(--surface2); }
+      .prod .pic img { width: 100%; height: 100%; object-fit: cover; }
+      .prod .pic .noimg { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.6rem; }
+      .prod .body { padding: 11px 12px 13px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+      .prod .nm { font-weight: 700; line-height: 1.35; }
+      .prod .ds { color: var(--muted); font-size: .83rem; line-height: 1.45; }
+      .prod .pr { font-weight: 800; font-size: 1.05rem; margin-top: auto; }
+      .prod .old { color: var(--muted); text-decoration: line-through; font-size: .85rem; font-weight: 500; margin-inline-start: 6px; }
+      .prod .addrow { margin-top: 8px; }
+      .qtyctl { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .qtyctl button { width: 38px; min-height: 2.25rem; border: 0; background: var(--surface); color: var(--ink); font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+      .qtyctl .n { min-width: 30px; text-align: center; font-weight: 800; }
+      .basketbar {
+        position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 45;
+        background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 999px;
+        padding: 12px 22px; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.28);
+        display: none; align-items: center; gap: 10px; max-width: calc(100vw - 24px);
+      }
+      .basketbar.show { display: inline-flex; }
+      .sheet-veil { position: fixed; inset: 0; background: rgba(8,15,11,.55); z-index: 50; display: none; }
+      .sheet-veil.show { display: block; }
+      .sheet {
+        position: fixed; z-index: 51; background: var(--surface); color: var(--ink);
+        left: 0; right: 0; bottom: 0; max-height: 88vh; overflow-y: auto;
+        border-radius: 20px 20px 0 0; padding: 18px 18px 26px; display: none;
+      }
+      .sheet.show { display: block; }
+      @media (min-width: 720px) { .sheet { left: 50%; right: auto; transform: translateX(-50%); width: 560px; border-radius: 20px; bottom: 24px; } }
+      [dir="rtl"] .sheet { text-align: right; }
+      .bline { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .bline .nm { flex: 1; font-weight: 600; }
+      .bline .lp { font-weight: 700; white-space: nowrap; }
+      .totrow { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; padding: 12px 0 4px; }
+
+      /* ---------- dashboard / owner ---------- */
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+      .tabs button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; min-height: 2.35rem; }
+      .tabs button.on { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+      table.tbl { width: 100%; border-collapse: collapse; font-size: .93rem; }
+      table.tbl th, table.tbl td { text-align: start; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.tbl th { color: var(--muted); font-size: .8rem; font-weight: 700; }
+      .tblwrap { overflow-x: auto; }
+      .thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+      .thumb-empty { width: 46px; height: 46px; border-radius: 8px; background: var(--surface2); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+      .rowbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+      .catrow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .catrow img, .catrow .catph { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex: none; }
+      .catrow .catph { background: var(--surface2); color: var(--brand); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; }
+      .catrow .cn { font-weight: 700; flex: 1; min-width: 110px; }
+      .ownercard { margin-bottom: 14px; }
+      .ownercard .head { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+      .ownercard .head img, .ownercard .head .pic-empty { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; }
+      .ownercard .head .pic-empty { background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; }
+      .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 18px; margin-top: 12px; font-size: .92rem; }
+      .kv b { color: var(--muted); font-weight: 600; margin-inline-end: 6px; }
+      .loglist { font-size: .92rem; }
+      .logrow { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+      .logrow .t { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+      .logrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; position: relative; top: -1px; }
+      .logrow.read .dot { background: var(--line); }
+      .notifpanel { margin-bottom: 16px; border-color: var(--accent); }
+      .sharelink { display: flex; gap: 8px; flex-wrap: wrap; }
+      .sharelink input { flex: 1 1 260px; }
+      .qrbox { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+      .qrbox .qr { background: #fff; padding: 10px; border-radius: 12px; border: 1px solid var(--line); line-height: 0; }
+      .toast {
+        position: fixed; z-index: 60; left: 50%; transform: translateX(-50%) translateY(20px); bottom: 18px;
+        background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 18px; font-weight: 600;
+        box-shadow: 0 12px 32px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+        max-width: calc(100vw - 32px); display: flex; gap: 12px; align-items: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+      .toast button { background: none; border: 0; color: inherit; font: inherit; font-weight: 800; cursor: pointer; text-decoration: underline; min-height: 2rem; }
+      .backlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; background: none; border: 0; font: inherit; color: var(--brand); padding: 4px 0; min-height: 2.25rem; }
+      .muted { color: var(--muted); }
+      .small { font-size: .86rem; }
+      .mt { margin-top: 14px; } .mb { margin-bottom: 14px; }
+      .flexrow { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+      @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar"><div class="topbar-in" id="topbar"></div></header>
+    <main class="wrap" id="app"></main>
+    <div class="sheet-veil" id="veil"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+    <button class="basketbar" id="basketbar"></button>
+    <div class="toast" id="toast"></div>
+    <script>
+    "use strict";
+    /* ================= i18n (customer sections) ================= */
+    var T = {
+      en: {
+        dirTitle: "Kabul Stores", dirSub: "Browse Kabul stores, see their products and prices, and order on WhatsApp.",
+        searchPh: "Search a store or product…", allAreas: "All areas", productsWord: "products",
+        viewStore: "View store", deliveryYes: "Delivery", noStores: "No stores yet",
+        noStoresSub: "Stores that register will appear here.", noMatch: "No store matches your search.",
+        back: "All stores", categories: "Categories", all: "All", add: "Add", added: "in basket",
+        inStock: "In stock", outOfStock: "Out of stock", basket: "Basket", total: "Total",
+        yourName: "Your name", phone: "Phone number", address: "Delivery address",
+        sendOrder: "Send order on WhatsApp", basketEmpty: "Your basket is empty.",
+        call: "Call", whatsapp: "WhatsApp", hours: "Opening hours", about: "About this store",
+        orderIntro: "New order from the store page", nameLbl: "Name", phoneLbl: "Phone", addressLbl: "Address",
+        itemsLbl: "Items", storeLogin: "Store login", ownerConsole: "Owner console", home: "Stores",
+        viewBasket: "View basket", eachLbl: "each", noProducts: "This store has no products yet.",
+        noProductsCat: "No products in this category."
+      },
+      fa: {
+        dirTitle: "فروشگاه‌های کابل", dirSub: "فروشگاه‌های کابل را ببینید، محصولات و قیمت‌های‌شان را ببینید و در واتساپ سفارش بدهید.",
+        searchPh: "جستجوی فروشگاه یا محصول…", allAreas: "همهٔ ساحه‌ها", productsWord: "محصول",
+        viewStore: "دیدن فروشگاه", deliveryYes: "ارسال دارد", noStores: "هنوز هیچ فروشگاهی نیست",
+        noStoresSub: "فروشگاه‌هایی که ثبت شوند، این‌جا دیده می‌شوند.", noMatch: "هیچ فروشگاهی با جستجوی شما برابر نیست.",
+        back: "همهٔ فروشگاه‌ها", categories: "کتگوری‌ها", all: "همه", add: "افزودن", added: "در سبد",
+        inStock: "موجود است", outOfStock: "خلاص است", basket: "سبد خرید", total: "مجموع",
+        yourName: "نام شما", phone: "شمارهٔ تماس", address: "آدرس ارسال",
+        sendOrder: "ارسال سفارش در واتساپ", basketEmpty: "سبد شما خالی است.",
+        call: "تماس", whatsapp: "واتساپ", hours: "ساعات کاری", about: "دربارهٔ فروشگاه",
+        orderIntro: "سفارش جدید از صفحهٔ فروشگاه", nameLbl: "نام", phoneLbl: "شمارهٔ تماس", addressLbl: "آدرس",
+        itemsLbl: "اجناس", storeLogin: "ورود فروشگاه", ownerConsole: "بخش مالک", home: "فروشگاه‌ها",
+        viewBasket: "دیدن سبد", eachLbl: "دانه", noProducts: "این فروشگاه هنوز محصولی ندارد.",
+        noProductsCat: "در این کتگوری محصولی نیست."
+      },
+      ps: {
+        dirTitle: "د کابل پلورنځي", dirSub: "د کابل پلورنځي وګورئ، د هغوی محصولات او بیې وګورئ او په واټساپ امر وکړئ.",
+        searchPh: "پلورنځی یا محصول ولټوئ…", allAreas: "ټولې سیمې", productsWord: "محصولات",
+        viewStore: "پلورنځی وګورئ", deliveryYes: "لېږد شته", noStores: "تر اوسه هېڅ پلورنځی نشته",
+        noStoresSub: "هغه پلورنځي چې ثبت شي، دلته به ښکاره شي.", noMatch: "ستاسو له لټون سره هېڅ پلورنځی برابر نه دی.",
+        back: "ټول پلورنځي", categories: "کټګورۍ", all: "ټول", add: "ورزیات کړئ", added: "په ټوکرۍ کې",
+        inStock: "شته", outOfStock: "خلاص دی", basket: "ټوکرۍ", total: "ټولټال",
+        yourName: "ستاسو نوم", phone: "د اړیکې شمېره", address: "د لېږد پته",
+        sendOrder: "امر په واټساپ کې ولېږئ", basketEmpty: "ستاسو ټوکرۍ خالي ده.",
+        call: "اړیکه", whatsapp: "واټساپ", hours: "کاري ساعتونه", about: "د پلورنځي په اړه",
+        orderIntro: "د پلورنځي له پاڼې نوی امر", nameLbl: "نوم", phoneLbl: "د اړیکې شمېره", addressLbl: "پته",
+        itemsLbl: "توکي", storeLogin: "د پلورنځي ننوتل", ownerConsole: "د مالک برخه", home: "پلورنځي",
+        viewBasket: "ټوکرۍ وګورئ", eachLbl: "هر یو", noProducts: "دا پلورنځی تر اوسه محصول نه لري.",
+        noProductsCat: "په دې کټګورۍ کې محصول نشته."
+      }
+    };
+    var AREAS = ["Shahr-e Naw","Karte Char","Karte Seh","Karte Naw","Taimani","Khair Khana","Dasht-e Barchi","Macrorayan","Qala-e Fathullah","Kolola Pushta","Deh Afghanan","Shash Darak","Kabul — other"];
+
+    /* ================= state (in memory only, while this page is open) ================= */
+    var DB = { stores: [], events: [], ownerPin: null, evSeq: 0 };
+    var session = { storeId: null, owner: false };
+    var ui = {
+      view: "directory", lang: "en", dirSearch: "", dirArea: "",
+      custStoreId: null, custCat: "__all", basketStore: null, basket: {},
+      custName: "", custPhone: "", custAddr: "",
+      dashTab: "products", editProductId: null, renameCatId: null, hostBase: "",
+      ownerTab: "stores", showNotif: false, settingsOpen: {}, ownerSeen: 0,
+      err: "", ok: ""
+    };
+    var tmpPhoto = { product: null, store: null, catNew: null, catEdit: {} };
+    var uidC = 0;
+    function uid(p) { uidC++; return p + Date.now().toString(36) + uidC.toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function t(k) { return (T[ui.lang] && T[ui.lang][k]) || T.en[k] || k; }
+    function isRTL() { return ui.lang === "fa" || ui.lang === "ps"; }
+    function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+    function fmtPrice(p) { return p.currency === "USD" ? "$" + num(p.price) : num(p.price) + " AFN"; }
+    function fmtMoney(amount, cur) { return cur === "USD" ? "$" + num(amount) : num(amount) + " AFN"; }
+    function waNum(raw) {
+      var d = String(raw || "").replace(/\D/g, "");
+      if (d.charAt(0) === "0") d = d.slice(1);
+      if (d.length === 9) d = "93" + d;
+      return d;
+    }
+    function storeById(id) { for (var i = 0; i < DB.stores.length; i++) if (DB.stores[i].id === id) return DB.stores[i]; return null; }
+    function productsOf(storeId) { var out = []; for (var i = 0; i < DB.products.length; i++) if (DB.products[i].storeId === storeId) out.push(DB.products[i]); return out; }
+    DB.products = [];
+    function timeStr(ts) { var d = new Date(ts); return d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+
+    function logEvent(store, type, text) {
+      DB.evSeq++;
+      DB.events.unshift({ id: DB.evSeq, ts: Date.now(), storeId: store ? store.id : null, storeName: store ? store.name : "—", type: type, text: text });
+      if (session.owner) showToast("🔔 " + text, true);
+    }
+    function unreadCount() { var n = 0; for (var i = 0; i < DB.events.length; i++) if (DB.events[i].id > ui.ownerSeen) n++; return n; }
+
+    var toastTimer = null;
+    function showToast(msg, withView) {
+      var el = document.getElementById("toast");
+      el.innerHTML = esc(msg) + (withView ? ' <button onclick="toastView()">View</button>' : "");
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 6000);
+    }
+    function toastView() {
+      document.getElementById("toast").classList.remove("show");
+      if (!session.owner) { openOwner(); return; }
+      ui.ownerTab = "stores"; ui.showNotif = true; render();
+      window.scrollTo(0, 0);
+    }
+    function flash(ok, err) { ui.ok = ok || ""; ui.err = err || ""; }
+    function msgHtml() {
+      var s = "";
+      if (ui.err) s += '<div class="err">' + esc(ui.err) + "</div>";
+      if (ui.ok) s += '<div class="okmsg">' + esc(ui.ok) + "</div>";
+      return s;
+    }
+
+    /* ================= top bar ================= */
+    function renderTop() {
+      var h = "";
+      h += '<div class="brandmark" onclick="goHome()">' +
+        '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7l1.2-3h13.6L20 7M4 7h16M4 7v11a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 18V7" stroke="var(--brand)" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="var(--brand)" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+        "<span>Kabul Stores</span></div>";
+      h += '<div class="spacer"></div>';
+      if (ui.view === "directory" || ui.view === "store") {
+        h += '<div class="langswitch" role="group" aria-label="Language">' +
+          '<button class="' + (ui.lang === "en" ? "on" : "") + '" onclick="setLang(\'en\')">EN</button>' +
+          '<button class="' + (ui.lang === "fa" ? "on" : "") + '" onclick="setLang(\'fa\')">دری</button>' +
+          '<button class="' + (ui.lang === "ps" ? "on" : "") + '" onclick="setLang(\'ps\')">پښتو</button></div>';
+      }
+      if (session.storeId) {
+        var st = storeById(session.storeId);
+        h += '<button class="topbtn solid" onclick="openDash()">🏪 ' + esc(st ? st.name : "Store") + "</button>";
+        h += '<button class="topbtn" onclick="storeLogout()">Log out</button>';
+      } else if (session.owner) {
+        h += '<span class="bellwrap"><button class="topbtn" onclick="openOwner()" aria-label="Owner console, notifications">🔔</button>' +
+          (unreadCount() ? '<span class="badge">' + unreadCount() + "</span>" : "") + "</span>";
+        h += '<button class="topbtn solid" onclick="openOwner()">Owner console</button>';
+        h += '<button class="topbtn" onclick="ownerLogout()">Log out</button>';
+      } else {
+        h += '<button class="topbtn" onclick="openStoreLogin()">' + esc(t("storeLogin")) + "</button>";
+        h += '<button class="topbtn solid" onclick="openOwner()">' + esc(t("ownerConsole")) + "</button>";
+      }
+      document.getElementById("topbar").innerHTML = h;
+    }
+    function setLang(l) { ui.lang = l; render(); }
+    function goHome() { ui.view = "directory"; ui.custStoreId = null; closeSheet(); render(); location.hash = ""; }
+    function openStoreLogin() { ui.view = session.storeId ? "dash" : "storeLogin"; flash(""); render(); }
+    function openDash() { ui.view = "dash"; flash(""); render(); }
+    function openOwner() { ui.view = session.owner ? "owner" : "ownerGate"; flash(""); render(); }
+
+    /* ================= directory (customer) ================= */
+    function renderDirectory() {
+      var q = ui.dirSearch.trim().toLowerCase();
+      var list = DB.stores.filter(function (s) {
+        if (!s.active) return false;
+        if (ui.dirArea && s.area !== ui.dirArea) return false;
+        if (q) {
+          var inName = s.name.toLowerCase().indexOf(q) >= 0 || (s.area || "").toLowerCase().indexOf(q) >= 0;
+          var inProd = productsOf(s.id).some(function (p) { return p.name.toLowerCase().indexOf(q) >= 0; });
+          if (!inName && !inProd) return false;
+        }
+        return true;
+      });
+      var h = '<div dir="' + (isRTL() ? "rtl" : "ltr") + '">';
+      h += "<h1 class='page'>" + esc(t("dirTitle")) + "</h1><p class='sub'>" + esc(t("dirSub")) + "</p>";
+      h += '<p class="note-line">Hosted copy: stores and products added here are kept on this device while this page stays open.</p>';
+      h += '<div class="dirtools">' +
+        '<input class="in search" type="search" placeholder="' + esc(t("searchPh")) + '" value="' + esc(ui.dirSearch) + '" oninput="ui.dirSearch=this.value;renderDirectoryOnly()">' +
+        '<select class="in" style="flex:0 1 210px" onchange="ui.dirArea=this.value;render()"><option value="">' + esc(t("allAreas")) + "</option>" +
+        AREAS.map(function (a) { return '<option value="' + esc(a) + '"' + (ui.dirArea === a ? " selected" : "") + ">" + esc(a) + "</option>"; }).join("") +
+        "</select></div>";
+      h += '<div id="dirgrid">';
+      h += dirGridHtml(list);
+      h += "</div></div>";
+      return h;
+    }
+    function dirGridHtml(list) {
+      if (!DB.stores.length) return '<div class="card empty"><div class="big">' + esc(t("noStores")) + '</div><div>' + esc(t("noStoresSub")) + "</div></div>";
+      if (!list.length) return '<div class="card empty"><div class="big">' + esc(t("noMatch")) + "</div></div>";
+      var h = '<div class="storegrid">';
+      list.forEach(function (s) {
+        var n = productsOf(s.id).length;
+        h += '<button class="storecard" onclick="openStorePage(\'' + s.id + '\')">' +
+          '<span class="pic">' + (s.photo ? '<img src="' + s.photo + '" alt="">' : '<span class="initial">' + esc((s.name || "S").charAt(0).toUpperCase()) + "</span>") + "</span>" +
+          '<span class="body"><span class="nm">' + esc(s.name) + '</span>' +
+          '<span class="meta" style="display:block">📍 ' + esc(s.area || "") + (s.address ? " — " + esc(s.address) : "") + "</span>" +
+          '<span class="meta" style="display:block;margin-top:6px"><span class="pill">' + n + " " + esc(t("productsWord")) + "</span>" +
+          (s.delivery ? ' <span class="pill amber">🚚 ' + esc(t("deliveryYes")) + "</span>" : "") + "</span></span></button>";
+      });
+      return h + "</div>";
+    }
+    function renderDirectoryOnly() {
+      var q = ui.dirSearch.trim().toLowerCase();
+      var list = DB.stores.filter(function (s) {
+        if (!s.active) return false;
+        if (ui.dirArea && s.area !== ui.dirArea) return false;
+        if (q) {
+          var inName = s.name.toLowerCase().indexOf(q) >= 0 || (s.area || "").toLowerCase().indexOf(q) >= 0;
+          var inProd = productsOf(s.id).some(function (p) { return p.name.toLowerCase().indexOf(q) >= 0; });
+          if (!inName && !inProd) return false;
+        }
+        return true;
+      });
+      var g = document.getElementById("dirgrid");
+      if (g) g.innerHTML = dirGridHtml(list);
+    }
+    function openStorePage(id) {
+      ui.view = "store"; ui.custStoreId = id; ui.custCat = "__all";
+      if (ui.basketStore !== id) { ui.basket = {}; ui.basketStore = id; }
+      location.hash = "store/" + id;
+      render(); window.scrollTo(0, 0);
+    }
+
+    /* ================= customer store page ================= */
+    function catsOf(store) {
+      var prods = productsOf(store.id);
+      var out = store.categories.map(function (c) {
+        return { id: c.id, name: c.name, photo: c.photo, count: prods.filter(function (p) { return p.category === c.name; }).length };
+      });
+      var unc = prods.filter(function (p) { return !p.category || !store.categories.some(function (c) { return c.name === p.category; }); }).length;
+      return { list: out, uncategorized: unc, total: prods.length };
+    }
+    function renderStorePage() {
+      var s = storeById(ui.custStoreId);
+      if (!s || !s.active) { ui.view = "directory"; return renderDirectory(); }
+      var cats = catsOf(s);
+      var prods = productsOf(s.id).filter(function (p) {
+        if (ui.custCat === "__all") return true;
+        if (ui.custCat === "__none") return !p.category || !s.categories.some(function (c) { return c.name === p.category; });
+        return p.category === ui.custCat;
+      });
+      var h = '<div dir="' + (isRTL() ? "rtl" : "ltr") + '">';
+      h += '<button class="backlink" onclick="goHome()">← ' + esc(t("back")) + "</button>";
+      h += '<div class="card"><div class="storehead">' +
+        (s.photo ? '<img class="pic" src="' + s.photo + '" alt="">' : '<span class="pic-empty">' + esc((s.name || "S").charAt(0).toUpperCase()) + "</span>") +
+        "<div style='flex:1;min-width:220px'><h1>" + esc(s.name) + "</h1>" +
+        '<div class="meta">📍 ' + esc(s.area || "") + (s.address ? " — " + esc(s.address) : "") + "</div>" +
+        (s.hours ? '<div class="meta">🕐 ' + esc(t("hours")) + ": " + esc(s.hours) + "</div>" : "") +
+        (s.delivery ? '<div style="margin-top:6px"><span class="pill amber">🚚 ' + esc(t("deliveryYes")) + "</span></div>" : "") +
+        (s.about ? '<p class="muted" style="margin:10px 0 0">' + esc(s.about) + "</p>" : "") +
+        '<div class="contactrow">' +
+        (s.phone ? '<a class="btn ghost sm" href="tel:' + esc(s.phone) + '">📞 ' + esc(t("call")) + "</a>" : "") +
+        (s.whatsapp ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + waNum(s.whatsapp) + '">💬 ' + esc(t("whatsapp")) + "</a>" : "") +
+        "</div></div></div></div>";
+
+      h += '<h2 class="sec">' + esc(t("categories")) + "</h2>";
+      h += '<div class="catstrip">';
+      var chips = [{ val: "__all", name: t("all"), photo: null, count: cats.total }];
+      cats.list.forEach(function (c) { chips.push({ val: c.name, name: c.name, photo: c.photo, count: c.count }); });
+      if (cats.uncategorized) chips.push({ val: "__none", name: "—", photo: null, count: cats.uncategorized });
+      ui._chips = chips;
+      chips.forEach(function (c, i) { h += catChip(i, c); });
+      h += "</div>";
+
+      if (!productsOf(s.id).length) h += '<div class="card empty"><div class="big">' + esc(t("noProducts")) + "</div></div>";
+      else if (!prods.length) h += '<div class="card empty"><div class="big">' + esc(t("noProductsCat")) + "</div></div>";
+      else {
+        h += '<div class="prodgrid">';
+        prods.forEach(function (p) { h += prodCard(s, p); });
+        h += "</div>";
+      }
+      h += "</div>";
+      return h;
+    }
+    function catChip(i, c) {
+      var on = ui.custCat === c.val;
+      return '<button class="catchip' + (on ? " on" : "") + '" onclick="pickCatIdx(' + i + ')">' +
+        (c.photo ? '<img src="' + c.photo + '" alt="">' : '<span class="catph">' + esc((c.name || "•").charAt(0).toUpperCase()) + "</span>") +
+        '<span class="cn" style="display:block">' + esc(c.name) + '</span><span class="cc">' + c.count + " " + esc(t("productsWord")) + "</span></button>";
+    }
+    function pickCatIdx(i) {
+      var c = (ui._chips || [])[i];
+      if (!c) return;
+      ui.custCat = (ui.custCat === c.val) ? "__all" : c.val;
+      render();
+    }
+    function prodCard(s, p) {
+      var qty = ui.basket[p.id] || 0;
+      var h = '<div class="prod"><div class="pic">' + (p.photo ? '<img src="' + p.photo + '" alt="' + esc(p.name) + '">' : '<span class="noimg">🧺</span>') + "</div>" +
+        '<div class="body"><span class="nm">' + esc(p.name) + "</span>" +
+        (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "") +
+        '<span class="pr">' + fmtPrice(p) + (p.oldPrice ? '<span class="old">' + fmtMoney(p.oldPrice, p.currency) + "</span>" : "") + "</span>" +
+        '<span class="small">' + (Number(p.stock) > 0 ? '<span class="pill">✓ ' + esc(t("inStock")) + "</span>" : '<span class="pill grey">' + esc(t("outOfStock")) + "</span>") + "</span>" +
+        '<div class="addrow">';
+      if (Number(p.stock) <= 0) h += '<button class="btn ghost sm block" disabled>' + esc(t("outOfStock")) + "</button>";
+      else if (!qty) h += '<button class="btn sm block" onclick="basketAdd(\'' + p.id + '\')">＋ ' + esc(t("add")) + "</button>";
+      else h += '<span class="qtyctl"><button onclick="basketAdd(\'' + p.id + '\',-1)" aria-label="−">−</button><span class="n">' + qty + '</span><button onclick="basketAdd(\'' + p.id + '\',1)" aria-label="+">＋</button></span> <span class="small muted">' + esc(t("added")) + "</span>";
+      return h + "</div></div></div>";
+    }
+
+    /* ================= basket ================= */
+    function basketTotals() {
+      var totals = {}, count = 0;
+      for (var pid in ui.basket) {
+        var p = null;
+        for (var i = 0; i < DB.products.length; i++) if (DB.products[i].id === pid) p = DB.products[i];
+        if (!p) continue;
+        count += ui.basket[pid];
+        totals[p.currency] = (totals[p.currency] || 0) + p.price * ui.basket[pid];
+      }
+      return { totals: totals, count: count };
+    }
+    function totalsStr(totals) {
+      var parts = [];
+      for (var c in totals) parts.push(fmtMoney(totals[c], c));
+      return parts.join(" + ");
+    }
+    function basketAdd(pid, d) {
+      d = d || 1;
+      ui.basket[pid] = (ui.basket[pid] || 0) + d;
+      if (ui.basket[pid] <= 0) delete ui.basket[pid];
+      render();
+    }
+    function renderBasketBar() {
+      var bar = document.getElementById("basketbar");
+      var bt = basketTotals();
+      if (ui.view === "store" && bt.count > 0) {
+        bar.classList.add("show");
+        bar.innerHTML = "🧺 " + esc(t("viewBasket")) + " · " + bt.count + " · " + esc(totalsStr(bt.totals));
+        bar.onclick = openBasket;
+      } else { bar.classList.remove("show"); bar.onclick = null; }
+    }
+    function openBasket() {
+      var s = storeById(ui.custStoreId);
+      var bt = basketTotals();
+      var h = '<div dir="' + (isRTL() ? "rtl" : "ltr") + '"><h2 style="margin:2px 0 8px">🧺 ' + esc(t("basket")) + " — " + esc(s.name) + "</h2>";
+      if (!bt.count) h += '<p class="muted">' + esc(t("basketEmpty")) + "</p>";
+      else {
+        for (var pid in ui.basket) {
+          var p = null;
+          for (var i = 0; i < DB.products.length; i++) if (DB.products[i].id === pid) p = DB.products[i];
+          if (!p) continue;
+          h += '<div class="bline"><span class="nm">' + esc(p.name) + '<br><span class="small muted">' + fmtPrice(p) + " " + esc(t("eachLbl")) + '</span></span>' +
+            '<span class="qtyctl"><button onclick="basketAddSheet(\'' + p.id + '\',-1)">−</button><span class="n">' + ui.basket[pid] + '</span><button onclick="basketAddSheet(\'' + p.id + '\',1)">＋</button></span>' +
+            '<span class="lp">' + fmtMoney(p.price * ui.basket[pid], p.currency) + "</span></div>";
+        }
+        h += '<div class="totrow"><span>' + esc(t("total")) + '</span><span>' + esc(totalsStr(bt.totals)) + "</span></div>";
+        h += '<div class="field mt"><label class="f" for="bk-name">' + esc(t("yourName")) + '</label><input class="in" id="bk-name" value="' + esc(ui.custName) + '"></div>' +
+          '<div class="field"><label class="f" for="bk-phone">' + esc(t("phone")) + '</label><input class="in" id="bk-phone" inputmode="tel" value="' + esc(ui.custPhone) + '"></div>' +
+          '<div class="field"><label class="f" for="bk-addr">' + esc(t("address")) + '</label><input class="in" id="bk-addr" value="' + esc(ui.custAddr) + '"></div>' +
+          '<button class="btn block" onclick="sendOrder()">💬 ' + esc(t("sendOrder")) + "</button>";
+      }
+      h += '<button class="btn ghost block mt" onclick="closeSheet()">✕</button></div>';
+      document.getElementById("sheet").innerHTML = h;
+      document.getElementById("sheet").classList.add("show");
+      document.getElementById("veil").classList.add("show");
+      document.getElementById("veil").onclick = closeSheet;
+    }
+    function basketAddSheet(pid, d) { basketAdd(pid, d); if (basketTotals().count) openBasket(); else closeSheet(); }
+    function closeSheet() {
+      document.getElementById("sheet").classList.remove("show");
+      document.getElementById("veil").classList.remove("show");
+    }
+    function sendOrder() {
+      var s = storeById(ui.custStoreId);
+      ui.custName = document.getElementById("bk-name").value;
+      ui.custPhone = document.getElementById("bk-phone").value;
+      ui.custAddr = document.getElementById("bk-addr").value;
+      var bt = basketTotals();
+      var lines = ["🛒 " + t("orderIntro") + " — " + s.name, "", t("itemsLbl") + ":"];
+      for (var pid in ui.basket) {
+        var p = null;
+        for (var i = 0; i < DB.products.length; i++) if (DB.products[i].id === pid) p = DB.products[i];
+        if (!p) continue;
+        lines.push("• " + p.name + " × " + ui.basket[pid] + " = " + fmtMoney(p.price * ui.basket[pid], p.currency));
+      }
+      lines.push("", t("total") + ": " + totalsStr(bt.totals));
+      if (ui.custName) lines.push(t("nameLbl") + ": " + ui.custName);
+      if (ui.custPhone) lines.push(t("phoneLbl") + ": " + ui.custPhone);
+      if (ui.custAddr) lines.push(t("addressLbl") + ": " + ui.custAddr);
+      var target = waNum(s.whatsapp || s.phone);
+      window.open("https://wa.me/" + target + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+      ui.basket = {};
+      closeSheet(); render();
+    }
+
+    /* ================= photo inputs ================= */
+    function pickPhoto(input, key) {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        if (key === "catEdit") { tmpPhoto.catEdit[tmpPhoto._catId] = r.result; render(); return; }
+        tmpPhoto[key] = r.result;
+        var wrap = input.closest ? input.closest(".photopick") : null;
+        if (wrap) {
+          var img = wrap.querySelector("img");
+          if (img) img.src = r.result;
+          else {
+            var ph = wrap.querySelector(".ph-empty");
+            if (ph) { var im = document.createElement("img"); im.src = r.result; im.alt = ""; ph.parentNode.replaceChild(im, ph); }
+          }
+        } else render();
+      };
+      r.readAsDataURL(f);
+    }
+    function photoField(current, key, label) {
+      return '<div class="field"><label class="f">' + esc(label) + '</label><div class="photopick">' +
+        (current ? '<img src="' + current + '" alt="">' : '<span class="ph-empty">🖼️</span>') +
+        '<input type="file" accept="image/*" onchange="pickPhoto(this,\'' + key + '\')">' +
+        (current ? '<button type="button" class="btn ghost sm" onclick="clearPhoto(\'' + key + '\')">Remove</button>' : "") +
+        "</div></div>";
+    }
+    function clearPhoto(key) {
+      if (key === "catEdit") tmpPhoto.catEdit[tmpPhoto._catId] = "";
+      else tmpPhoto[key] = "";
+      render();
+    }
+
+    /* ================= store auth ================= */
+    function renderStoreLogin() {
+      var h = '<div class="card narrow"><h1 class="page" style="font-size:1.3rem">Store login</h1>' +
+        '<p class="sub">Store owners: log in with your phone number and PIN to manage your store.</p>' + msgHtml() +
+        '<div class="field"><label class="f" for="li-phone">Login phone number</label><input class="in" id="li-phone" inputmode="tel" autocomplete="username"></div>' +
+        '<div class="field"><label class="f" for="li-pin">PIN</label><input class="in" id="li-pin" type="password" inputmode="numeric" autocomplete="current-password"></div>' +
+        '<button class="btn block" onclick="doStoreLogin()">Log in</button>' +
+        '<h3 class="sec">New store? Register</h3>' +
+        '<div class="field"><label class="f" for="rg-name">Store name</label><input class="in" id="rg-name"></div>' +
+        '<div class="grid2"><div class="field"><label class="f" for="rg-owner">Owner name</label><input class="in" id="rg-owner"></div>' +
+        '<div class="field"><label class="f" for="rg-area">Area in Kabul</label><input class="in" id="rg-area" list="arealist"><datalist id="arealist">' +
+        AREAS.map(function (a) { return "<option value='" + esc(a) + "'>"; }).join("") + "</datalist></div></div>" +
+        '<div class="grid2"><div class="field"><label class="f" for="rg-phone">Login phone number</label><input class="in" id="rg-phone" inputmode="tel"></div>' +
+        '<div class="field"><label class="f" for="rg-pin">Choose a PIN</label><input class="in" id="rg-pin" type="password" inputmode="numeric"></div></div>' +
+        '<button class="btn ghost block" onclick="doRegister()">Register my store</button></div>';
+      return h;
+    }
+    function doStoreLogin() {
+      var phone = document.getElementById("li-phone").value.trim();
+      var pin = document.getElementById("li-pin").value;
+      var s = null;
+      DB.stores.forEach(function (x) { if (x.phone === phone && x.pin === pin) s = x; });
+      if (!s) { flash("", "Phone number or PIN is wrong. Try again."); render(); return; }
+      if (!s.active) { flash("", "This store is deactivated. Please contact the database owner."); render(); return; }
+      session.storeId = s.id; session.owner = false;
+      logEvent(s, "login", s.name + " logged in");
+      ui.view = "dash"; ui.dashTab = "products"; flash("Welcome back, " + s.name + ".");
+      render();
+    }
+    function doRegister() {
+      var name = document.getElementById("rg-name").value.trim();
+      var owner = document.getElementById("rg-owner").value.trim();
+      var area = document.getElementById("rg-area").value.trim();
+      var phone = document.getElementById("rg-phone").value.trim();
+      var pin = document.getElementById("rg-pin").value;
+      if (!name || !phone || !pin) { flash("", "Store name, phone number and PIN are required."); render(); return; }
+      var dup = DB.stores.some(function (x) { return x.phone === phone; });
+      if (dup) { flash("", "This phone number is already registered. Log in instead."); render(); return; }
+      var s = { id: uid("st"), name: name, owner: owner, area: area, address: "", phone: phone, pin: pin, whatsapp: phone, photo: null, about: "", hours: "", delivery: false, active: true, categories: [] };
+      DB.stores.push(s);
+      session.storeId = s.id; session.owner = false;
+      logEvent(s, "register", "New store registered: " + name);
+      ui.view = "dash"; ui.dashTab = "settings"; flash("Your store is registered. Complete your settings, then add categories and products.");
+      render();
+    }
+    function storeLogout() { session.storeId = null; ui.view = "directory"; render(); }
+
+    /* ================= store dashboard ================= */
+    function renderDash() {
+      var s = storeById(session.storeId);
+      if (!s) { ui.view = "storeLogin"; return renderStoreLogin(); }
+      var tabs = [["products", "📦 Products"], ["categories", "🗂️ Categories"], ["settings", "⚙️ Settings"], ["share", "🔗 Share my store"]];
+      var h = "<h1 class='page'>" + esc(s.name) + "</h1><p class='sub'>Store section — your products, categories, settings and customer page.</p>" + msgHtml();
+      h += '<div class="tabs">' + tabs.map(function (tb) {
+        return '<button class="' + (ui.dashTab === tb[0] ? "on" : "") + '" onclick="ui.dashTab=\'' + tb[0] + '\';flash(\'\');render()">' + tb[1] + "</button>";
+      }).join("") + "</div>";
+      if (ui.dashTab === "products") h += dashProducts(s);
+      else if (ui.dashTab === "categories") h += dashCategories(s);
+      else if (ui.dashTab === "settings") h += dashSettings(s);
+      else h += dashShare(s);
+      return h;
+    }
+
+    function dashProducts(s) {
+      var prods = productsOf(s.id);
+      var ep = null;
+      if (ui.editProductId) { for (var i = 0; i < prods.length; i++) if (prods[i].id === ui.editProductId) ep = prods[i]; }
+      var photo = tmpPhoto.product !== null && tmpPhoto.product !== undefined ? tmpPhoto.product : (ep ? ep.photo : null);
+      var h = '<div class="card mb"><h3 class="sec" style="margin-top:0">' + (ep ? "Edit product" : "Add a product") + "</h3>" +
+        '<div class="grid2"><div class="field"><label class="f" for="pf-name">Product name</label><input class="in" id="pf-name" value="' + esc(ep ? ep.name : "") + '"></div>' +
+        '<div class="field"><label class="f" for="pf-cat">Category</label><select class="in" id="pf-cat"><option value="">— No category —</option>' +
+        s.categories.map(function (c) { return '<option value="' + esc(c.name) + '"' + (ep && ep.category === c.name ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("") +
+        '</select><div class="flexrow mt"><input class="in" id="pf-newcat" placeholder="New category name" style="flex:1"><button class="btn ghost sm" id="pf-addcat" disabled onclick="dashQuickCat()">+ Add category</button></div></div></div>' +
+        '<div class="grid3"><div class="field"><label class="f" for="pf-price">Price</label><input class="in" id="pf-price" type="number" min="0" step="any" value="' + (ep ? ep.price : "") + '"></div>' +
+        '<div class="field"><label class="f" for="pf-old">Old price (optional)</label><input class="in" id="pf-old" type="number" min="0" step="any" value="' + (ep && ep.oldPrice ? ep.oldPrice : "") + '"></div>' +
+        '<div class="field"><label class="f" for="pf-cur">Currency</label><select class="in" id="pf-cur"><option value="AFN"' + (ep && ep.currency === "AFN" ? " selected" : "") + '>AFN — Afghani</option><option value="USD"' + (ep && ep.currency === "USD" ? " selected" : "") + '>USD — $ Dollar</option></select></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f" for="pf-stock">Stock (how many you have)</label><input class="in" id="pf-stock" type="number" min="0" step="1" value="' + (ep ? ep.stock : "") + '"></div>' +
+        '<div class="field"><label class="f" for="pf-desc">Description</label><input class="in" id="pf-desc" value="' + esc(ep ? ep.desc : "") + '"></div></div>' +
+        photoField(photo, "product", "Product photo") +
+        '<div class="flexrow"><button class="btn" onclick="saveProduct()">' + (ep ? "Save changes" : "Add product") + "</button>" +
+        (ep ? '<button class="btn ghost" onclick="ui.editProductId=null;tmpPhoto.product=null;flash(\'\');render()">Cancel edit</button>' : "") + "</div></div>";
+      h += '<div class="card"><h3 class="sec" style="margin-top:0">Your products (' + prods.length + ')</h3>';
+      if (!prods.length) h += '<p class="muted">No products yet. Add your first product above.</p>';
+      else {
+        h += '<div class="tblwrap"><table class="tbl"><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>';
+        prods.forEach(function (p) {
+          h += "<tr><td>" + (p.photo ? '<img class="thumb" src="' + p.photo + '" alt="">' : '<span class="thumb-empty">🧺</span>') + "</td>" +
+            "<td><b>" + esc(p.name) + "</b>" + (p.desc ? '<br><span class="muted small">' + esc(p.desc) + "</span>" : "") + "</td>" +
+            "<td>" + esc(p.category || "—") + "</td><td><b>" + fmtPrice(p) + "</b>" + (p.oldPrice ? '<br><span class="muted small" style="text-decoration:line-through">' + fmtMoney(p.oldPrice, p.currency) + "</span>" : "") + "</td>" +
+            "<td>" + esc(p.stock) + '</td><td><span class="rowbtns"><button class="btn ghost sm" onclick="editProduct(\'' + p.id + '\')">Edit</button>' +
+            '<button class="btn danger sm" onclick="deleteProduct(\'' + p.id + '\')">Delete</button></span></td></tr>';
+        });
+        h += "</table></div>";
+      }
+      return h + "</div>";
+    }
+    function dashQuickCat() {
+      var s = storeById(session.storeId);
+      var name = document.getElementById("pf-newcat").value.trim();
+      if (!name) return;
+      if (s.categories.some(function (c) { return c.name.toLowerCase() === name.toLowerCase(); })) { flash("", "That category already exists."); render(); return; }
+      s.categories.push({ id: uid("cat"), name: name, photo: null });
+      logEvent(s, "category", s.name + " added category “" + name + "”");
+      flash("Category “" + name + "” added.");
+      ui.dashTab = "products"; render();
+      var sel = document.getElementById("pf-cat");
+      if (sel) sel.value = name;
+    }
+    function editProduct(id) { ui.editProductId = id; tmpPhoto.product = null; flash(""); render(); window.scrollTo(0, 0); }
+    function saveProduct() {
+      var s = storeById(session.storeId);
+      var name = document.getElementById("pf-name").value.trim();
+      var price = parseFloat(document.getElementById("pf-price").value);
+      var old = parseFloat(document.getElementById("pf-old").value);
+      var cur = document.getElementById("pf-cur").value;
+      var cat = document.getElementById("pf-cat").value;
+      var stock = parseInt(document.getElementById("pf-stock").value, 10);
+      var desc = document.getElementById("pf-desc").value.trim();
+      if (!name || isNaN(price)) { flash("", "Product name and price are required."); render(); return; }
+      if (isNaN(stock) || stock < 0) stock = 0;
+      if (ui.editProductId) {
+        var p = null;
+        DB.products.forEach(function (x) { if (x.id === ui.editProductId) p = x; });
+        if (!p) return;
+        var priceChanged = p.price !== price || p.currency !== cur;
+        p.name = name; p.price = price; p.oldPrice = isNaN(old) ? null : old; p.currency = cur; p.category = cat; p.stock = stock; p.desc = desc;
+        if (tmpPhoto.product !== null && tmpPhoto.product !== undefined) p.photo = tmpPhoto.product || null;
+        logEvent(s, "product", s.name + (priceChanged ? " changed the price of “" + name + "” to " + fmtPrice(p) : " edited product “" + name + "”"));
+        flash("Product saved.");
+      } else {
+        DB.products.push({ id: uid("pr"), storeId: s.id, name: name, price: price, oldPrice: isNaN(old) ? null : old, currency: cur, category: cat, stock: stock, desc: desc, photo: tmpPhoto.product || null });
+        logEvent(s, "product", s.name + " added product “" + name + "” — " + fmtPrice({ price: price, currency: cur }));
+        flash("Product “" + name + "” added.");
+      }
+      ui.editProductId = null; tmpPhoto.product = null;
+      render();
+    }
+    function deleteProduct(id) {
+      var s = storeById(session.storeId);
+      var p = null;
+      DB.products.forEach(function (x) { if (x.id === id) p = x; });
+      DB.products = DB.products.filter(function (x) { return x.id !== id; });
+      if (p) logEvent(s, "product", s.name + " deleted product “" + p.name + "”");
+      if (ui.editProductId === id) ui.editProductId = null;
+      flash("Product deleted."); render();
+    }
+
+    function dashCategories(s) {
+      var prods = productsOf(s.id);
+      var h = '<div class="card mb"><h3 class="sec" style="margin-top:0">Add a category</h3>' +
+        '<div class="grid2"><div class="field"><label class="f" for="cf-name">Category name</label><input class="in" id="cf-name" placeholder="e.g. Rice, Tea, Oil…" oninput="document.getElementById(\'cf-add\').disabled=!this.value.trim()"></div>' +
+        photoField(tmpPhoto.catNew, "catNew", "Category picture") + "</div>" +
+        '<button class="btn" id="cf-add" disabled onclick="addCategory()">+ Add category</button></div>';
+      h += '<div class="card"><h3 class="sec" style="margin-top:0">Your categories (' + s.categories.length + ")</h3>";
+      if (!s.categories.length) h += '<p class="muted">No categories yet. Add one above — it will appear on your customer page.</p>';
+      s.categories.forEach(function (c) {
+        var n = prods.filter(function (p) { return p.category === c.name; }).length;
+        var cphoto = (c.id in tmpPhoto.catEdit) ? tmpPhoto.catEdit[c.id] : c.photo;
+        h += '<div class="catrow">' + (cphoto ? '<img src="' + cphoto + '" alt="">' : '<span class="catph">' + esc(c.name.charAt(0).toUpperCase()) + "</span>") +
+          '<span class="cn">' + esc(c.name) + '<br><span class="muted small">' + n + " products</span></span>";
+        if (ui.renameCatId === c.id) {
+          h += '<input class="in" id="rn-name" value="' + esc(c.name) + '" style="flex:1;min-width:130px">' +
+            '<button class="btn sm" onclick="saveRenameCat(\'' + c.id + '\')">Save</button>' +
+            '<button class="btn ghost sm" onclick="ui.renameCatId=null;render()">Cancel</button>';
+        } else {
+          h += '<span class="rowbtns"><button class="btn ghost sm" onclick="ui.renameCatId=\'' + c.id + '\';render()">Rename</button>' +
+            '<label class="btn ghost sm" style="margin:0">' + (c.photo ? "Change picture" : "Add picture") + '<input type="file" accept="image/*" style="display:none" onchange="catPhotoPick(this,\'' + c.id + '\')"></label>' +
+            (c.photo ? '<button class="btn ghost sm" onclick="catPhotoRemove(\'' + c.id + '\')">Remove picture</button>' : "") +
+            '<button class="btn danger sm" onclick="deleteCategory(\'' + c.id + '\')">Delete</button></span>';
+        }
+        h += "</div>";
+        if (c.id in tmpPhoto.catEdit) {
+          h += '<div class="catrow" style="border-bottom:1px solid var(--line)"><span class="muted small">New picture chosen:</span><img src="' + tmpPhoto.catEdit[c.id] + '" alt=""><button class="btn sm" onclick="catPhotoSave(\'' + c.id + '\')">Save picture</button><button class="btn ghost sm" onclick="delete tmpPhoto.catEdit[\'' + c.id + '\'];render()">Discard</button></div>';
+        }
+      });
+      return h + "</div>";
+    }
+    function addCategory() {
+      var s = storeById(session.storeId);
+      var name = document.getElementById("cf-name").value.trim();
+      if (!name) return;
+      if (s.categories.some(function (c) { return c.name.toLowerCase() === name.toLowerCase(); })) { flash("", "That category already exists."); render(); return; }
+      s.categories.push({ id: uid("cat"), name: name, photo: tmpPhoto.catNew || null });
+      tmpPhoto.catNew = null;
+      logEvent(s, "category", s.name + " added category “" + name + "”");
+      flash("Category “" + name + "” added."); render();
+    }
+    function saveRenameCat(id) {
+      var s = storeById(session.storeId);
+      var c = null; s.categories.forEach(function (x) { if (x.id === id) c = x; });
+      var name = document.getElementById("rn-name").value.trim();
+      if (!c || !name) return;
+      if (s.categories.some(function (x) { return x.id !== id && x.name.toLowerCase() === name.toLowerCase(); })) { flash("", "Another category already has that name."); ui.renameCatId = null; render(); return; }
+      var old = c.name; c.name = name;
+      DB.products.forEach(function (p) { if (p.storeId === s.id && p.category === old) p.category = name; });
+      ui.renameCatId = null;
+      logEvent(s, "category", s.name + " renamed category “" + old + "” to “" + name + "”");
+      flash("Category renamed."); render();
+    }
+    function deleteCategory(id) {
+      var s = storeById(session.storeId);
+      var c = null; s.categories.forEach(function (x) { if (x.id === id) c = x; });
+      s.categories = s.categories.filter(function (x) { return x.id !== id; });
+      if (c) {
+        DB.products.forEach(function (p) { if (p.storeId === s.id && p.category === c.name) p.category = ""; });
+        logEvent(s, "category", s.name + " deleted category “" + c.name + "”");
+      }
+      flash("Category deleted. Its products are kept, without a category."); render();
+    }
+    function catPhotoPick(input, id) { tmpPhoto._catId = id; pickPhoto(input, "catEdit"); }
+    function catPhotoSave(id) {
+      var s = storeById(session.storeId);
+      var c = null; s.categories.forEach(function (x) { if (x.id === id) c = x; });
+      if (c && tmpPhoto.catEdit[id]) { c.photo = tmpPhoto.catEdit[id]; logEvent(s, "category", s.name + " added a picture to category “" + c.name + "”"); }
+      delete tmpPhoto.catEdit[id];
+      flash("Category picture saved."); render();
+    }
+    function catPhotoRemove(id) {
+      var s = storeById(session.storeId);
+      var c = null; s.categories.forEach(function (x) { if (x.id === id) c = x; });
+      if (c) c.photo = null;
+      flash("Category picture removed."); render();
+    }
+
+    function dashSettings(s) {
+      var photo = tmpPhoto.store !== null && tmpPhoto.store !== undefined ? tmpPhoto.store : s.photo;
+      var h = '<div class="card mb"><h3 class="sec" style="margin-top:0">Store settings</h3>' +
+        '<div class="grid2"><div class="field"><label class="f" for="sf-name">Store name</label><input class="in" id="sf-name" value="' + esc(s.name) + '"></div>' +
+        '<div class="field"><label class="f" for="sf-owner">Owner name</label><input class="in" id="sf-owner" value="' + esc(s.owner) + '"></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f" for="sf-area">Area in Kabul</label><input class="in" id="sf-area" list="arealist2" value="' + esc(s.area) + '"><datalist id="arealist2">' +
+        AREAS.map(function (a) { return "<option value='" + esc(a) + "'>"; }).join("") + "</datalist></div>" +
+        '<div class="field"><label class="f" for="sf-address">Address</label><input class="in" id="sf-address" value="' + esc(s.address) + '"></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f" for="sf-phone">Phone (login &amp; calls)</label><input class="in" id="sf-phone" inputmode="tel" value="' + esc(s.phone) + '"></div>' +
+        '<div class="field"><label class="f" for="sf-wa">Owner\'s WhatsApp (orders go here)</label><input class="in" id="sf-wa" inputmode="tel" value="' + esc(s.whatsapp) + '"></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f" for="sf-hours">Opening hours</label><input class="in" id="sf-hours" placeholder="e.g. 8:00 AM – 9:00 PM" value="' + esc(s.hours) + '"></div>' +
+        '<div class="field"><label class="f">Delivery to customers</label><div class="seg" role="group">' +
+        '<button type="button" id="sf-del-on" class="' + (s.delivery ? "on" : "") + '" onclick="setDelivery(true)">Delivery: Yes</button>' +
+        '<button type="button" id="sf-del-off" class="' + (!s.delivery ? "on" : "") + '" onclick="setDelivery(false)">Delivery: No</button></div></div></div>' +
+        '<div class="field"><label class="f" for="sf-about">About the store</label><textarea class="in" id="sf-about">' + esc(s.about) + "</textarea></div>" +
+        photoField(photo, "store", "Store picture / logo") +
+        '<button class="btn" onclick="saveSettings()">Save settings</button></div>';
+      h += '<div class="card"><h3 class="sec" style="margin-top:0">Change your PIN</h3>' +
+        '<div class="grid2"><div class="field"><label class="f" for="pn-cur">Current PIN</label><input class="in" id="pn-cur" type="password" inputmode="numeric"></div>' +
+        '<div class="field"><label class="f" for="pn-new">New PIN</label><input class="in" id="pn-new" type="password" inputmode="numeric"></div></div>' +
+        '<button class="btn ghost" onclick="changePin()">Change PIN</button></div>';
+      tmpPhoto._delivery = s.delivery;
+      return h;
+    }
+    function setDelivery(v) {
+      tmpPhoto._delivery = v;
+      document.getElementById("sf-del-on").className = v ? "on" : "";
+      document.getElementById("sf-del-off").className = !v ? "on" : "";
+    }
+    function saveSettings() {
+      var s = storeById(session.storeId);
+      s.name = document.getElementById("sf-name").value.trim() || s.name;
+      s.owner = document.getElementById("sf-owner").value.trim();
+      s.area = document.getElementById("sf-area").value.trim();
+      s.address = document.getElementById("sf-address").value.trim();
+      s.phone = document.getElementById("sf-phone").value.trim() || s.phone;
+      s.whatsapp = document.getElementById("sf-wa").value.trim();
+      s.hours = document.getElementById("sf-hours").value.trim();
+      s.about = document.getElementById("sf-about").value.trim();
+      s.delivery = !!tmpPhoto._delivery;
+      if (tmpPhoto.store !== null && tmpPhoto.store !== undefined) s.photo = tmpPhoto.store || null;
+      tmpPhoto.store = null;
+      logEvent(s, "settings", s.name + " changed its store settings");
+      flash("Settings saved."); render();
+    }
+    function changePin() {
+      var s = storeById(session.storeId);
+      var cur = document.getElementById("pn-cur").value;
+      var nw = document.getElementById("pn-new").value;
+      if (cur !== s.pin) { flash("", "Current PIN is wrong."); render(); return; }
+      if (!nw) { flash("", "Enter a new PIN."); render(); return; }
+      s.pin = nw;
+      logEvent(s, "pin", s.name + " changed its login PIN");
+      flash("PIN changed. Use the new PIN next time you log in."); render();
+    }
+
+    function storeLink(s) {
+      var base = (ui.hostBase || "").trim().replace(/#.*$/, "").replace(/\s/g, "");
+      if (!base) return "";
+      if (base.charAt(base.length - 1) !== "/" && base.indexOf(".html") < 0) base += "/";
+      return base + "#store/" + s.id;
+    }
+    function dashShare(s) {
+      var link = storeLink(s);
+      var h = '<div class="card"><h3 class="sec" style="margin-top:0">Share my store</h3>' +
+        '<p class="muted" style="margin-top:0">Your customers open your store page at the address where this app is hosted. Paste that address once — your personal store link and QR code are made from it.</p>' +
+        '<div class="field"><label class="f" for="host-base">Address of this hosted page</label><input class="in" id="host-base" placeholder="https://your-name.github.io/kabul-stores/" value="' + esc(ui.hostBase || "") + '" oninput="ui.hostBase=this.value;clearTimeout(window._hbT);window._hbT=setTimeout(render,600)"></div>';
+      if (!link) {
+        h += '<p class="muted">Paste the hosted address above and your store link, WhatsApp share button and QR code will appear here.</p></div>';
+        return h;
+      }
+      var waText = encodeURIComponent("🏪 " + s.name + " — see our products and prices, and order here: " + link);
+      h += '<label class="f">Your store link — give it to your customers</label>' +
+        '<div class="sharelink"><input class="in" id="share-link" readonly value="' + esc(link) + '">' +
+        '<button class="btn" onclick="copyLink()">Copy link</button>' +
+        '<a class="btn" style="background:#1faa55;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=' + waText + '">Share on WhatsApp</a></div>' +
+        '<div class="qrbox"><div class="qr" id="qrbox"></div>' +
+        '<div><b>Your store QR code</b><p class="muted small" style="margin:4px 0 10px">Print it for your shop counter or window.<br>Customers point their phone camera at it and your store opens.</p>' +
+        '<button class="btn ghost sm" onclick="downloadQR()">Download QR code</button></div></div></div>';
+      setTimeout(function () {
+        var el = document.getElementById("qrbox");
+        if (el && typeof QRCode !== "undefined") { el.innerHTML = ""; new QRCode(el, { text: link, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.M }); }
+        else if (el) el.innerHTML = '<span class="small muted" style="line-height:1.4;display:block;width:176px">QR needs internet once to load. Your link above works as well.</span>';
+      }, 30);
+      return h;
+    }
+    function copyLink() {
+      var inp = document.getElementById("share-link");
+      function done() { showToast("Link copied ✓"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, function () { inp.select(); document.execCommand("copy"); done(); });
+      else { inp.select(); document.execCommand("copy"); done(); }
+    }
+    function downloadQR() {
+      var box = document.getElementById("qrbox");
+      var img = box ? box.querySelector("img") : null;
+      var canvas = box ? box.querySelector("canvas") : null;
+      var url = img ? img.src : (canvas ? canvas.toDataURL("image/png") : null);
+      if (!url) { showToast("QR is not ready yet"); return; }
+      var a = document.createElement("a");
+      a.href = url; a.download = "store-qr.png"; a.click();
+    }
+
+    /* ================= owner console ================= */
+    function renderOwnerGate() {
+      var first = !DB.ownerPin;
+      var h = '<div class="card narrow"><h1 class="page" style="font-size:1.3rem">Owner console</h1>' +
+        '<p class="sub">' + (first ? "Set your owner PIN. With it you see every store, every product and every action in the database." : "Enter your owner PIN to open the console.") + "</p>" + msgHtml() +
+        '<div class="field"><label class="f" for="ow-pin">' + (first ? "Choose an owner PIN" : "Owner PIN") + '</label><input class="in" id="ow-pin" type="password" inputmode="numeric"></div>' +
+        (first ? '<div class="field"><label class="f" for="ow-pin2">Repeat the PIN</label><input class="in" id="ow-pin2" type="password" inputmode="numeric"></div>' : "") +
+        '<button class="btn block" onclick="doOwnerGate()">' + (first ? "Set PIN & open console" : "Open console") + "</button></div>";
+      return h;
+    }
+    function doOwnerGate() {
+      var pin = document.getElementById("ow-pin").value;
+      if (!DB.ownerPin) {
+        var pin2 = document.getElementById("ow-pin2").value;
+        if (!pin) { flash("", "Enter a PIN."); render(); return; }
+        if (pin !== pin2) { flash("", "The two PINs do not match."); render(); return; }
+        DB.ownerPin = pin;
+      } else if (pin !== DB.ownerPin) { flash("", "Wrong PIN. Try again."); render(); return; }
+      session.owner = true; session.storeId = null;
+      ui.view = "owner"; ui.ownerTab = "stores"; flash("");
+      render();
+      var un = unreadCount();
+      if (un) showToast("🔔 " + un + " new store action" + (un > 1 ? "s" : "") + " since you last looked", true);
+    }
+    function ownerLogout() { session.owner = false; ui.view = "directory"; render(); }
+
+    function renderOwner() {
+      var tabs = [["stores", "🏪 Stores (" + DB.stores.length + ")"], ["products", "📦 All products (" + DB.products.length + ")"], ["log", "📜 Activity log"]];
+      var h = "<h1 class='page'>Owner console</h1><p class='sub'>Every store, its login phone &amp; PIN, all products and every action — only you see this.</p>" + msgHtml();
+      var un = unreadCount();
+      h += '<div class="flexrow mb"><span class="bellwrap"><button class="btn ' + (ui.showNotif ? "" : "ghost") + '" onclick="toggleNotif()">🔔 Notifications' +
+        (un ? '<span class="badge">' + un + "</span>" : "") + "</button></span>" +
+        '<span class="muted small">' + DB.events.length + " actions recorded</span></div>";
+      if (ui.showNotif) h += notifPanel();
+      h += '<div class="tabs">' + tabs.map(function (tb) {
+        return '<button class="' + (ui.ownerTab === tb[0] ? "on" : "") + '" onclick="ui.ownerTab=\'' + tb[0] + '\';flash(\'\');render()">' + tb[1] + "</button>";
+      }).join("") + "</div>";
+      if (ui.ownerTab === "stores") h += ownerStores();
+      else if (ui.ownerTab === "products") h += ownerProducts();
+      else h += ownerLog();
+      return h;
+    }
+    function toggleNotif() {
+      ui.showNotif = !ui.showNotif;
+      if (ui.showNotif) ui.ownerSeen = DB.evSeq;
+      render();
+    }
+    function notifPanel() {
+      var h = '<div class="card notifpanel"><h3 class="sec" style="margin-top:0">🔔 Latest store actions</h3>';
+      if (!DB.events.length) h += '<p class="muted">No actions yet. When a store registers, logs in or changes anything, it appears here.</p>';
+      else {
+        h += '<div class="loglist">' + DB.events.slice(0, 30).map(function (e) {
+          return '<div class="logrow"><span class="dot" style="background:var(--brand)"></span><span style="flex:1">' + esc(e.text) + '</span><span class="t">' + timeStr(e.ts) + "</span></div>";
+        }).join("") + "</div>";
+      }
+      return h + "</div>";
+    }
+    function ownerStores() {
+      var h = '<div class="card mb"><h3 class="sec" style="margin-top:0">Add a store</h3>' +
+        '<div class="grid3"><div class="field"><label class="f" for="as-name">Store name</label><input class="in" id="as-name"></div>' +
+        '<div class="field"><label class="f" for="as-phone">Login phone</label><input class="in" id="as-phone" inputmode="tel"></div>' +
+        '<div class="field"><label class="f" for="as-pin">Login PIN</label><input class="in" id="as-pin" inputmode="numeric"></div></div>' +
+        '<button class="btn" onclick="ownerAddStore()">Add store</button></div>';
+      if (!DB.stores.length) h += '<div class="card empty"><div class="big">No stores yet</div><div>Stores you add — or that register themselves — appear here.</div></div>';
+      DB.stores.forEach(function (s) {
+        var n = productsOf(s.id).length;
+        var open = !!ui.settingsOpen[s.id];
+        h += '<div class="card ownercard"><div class="head">' +
+          (s.photo ? '<img src="' + s.photo + '" alt="">' : '<span class="pic-empty">' + esc((s.name || "S").charAt(0).toUpperCase()) + "</span>") +
+          '<div style="flex:1;min-width:200px"><b style="font-size:1.05rem">' + esc(s.name) + "</b> " +
+          (s.active ? '<span class="pill">Active</span>' : '<span class="pill grey">Deactivated</span>') +
+          '<div class="muted small">👤 ' + esc(s.owner || "—") + " · 📍 " + esc(s.area || "—") + " · 📦 " + n + " products</div>" +
+          '<div class="small" style="margin-top:5px">🔑 <b>Login:</b> phone <b>' + esc(s.phone) + "</b> · PIN <b>" + (s.pin ? esc(s.pin) : '<span class="muted">not recorded yet</span>') + "</b></div></div></div>" +
+          '<div class="flexrow mt"><button class="btn ghost sm" onclick="ui.settingsOpen[\'' + s.id + '\']=' + (open ? "false" : "true") + ';render()">' + (open ? "Hide settings" : "Full settings") + "</button>" +
+          '<button class="btn ghost sm" onclick="ownerVisit(\'' + s.id + '\')">Customer page</button>' +
+          '<button class="btn warn sm" onclick="ownerResetPin(\'' + s.id + '\')">Reset PIN</button>' +
+          '<button class="btn ghost sm" onclick="ownerToggleActive(\'' + s.id + '\')">' + (s.active ? "Deactivate" : "Reactivate") + "</button>" +
+          '<button class="btn danger sm" onclick="ownerDeleteStore(\'' + s.id + '\')">Delete</button></div>';
+        if (open) {
+          h += '<div class="kv">' +
+            kv("Store name", s.name) + kv("Owner", s.owner) + kv("Area", s.area) + kv("Address", s.address) +
+            kv("Phone", s.phone) + kv("WhatsApp", s.whatsapp) + kv("Opening hours", s.hours) +
+            kv("Delivery", s.delivery ? "Yes" : "No") + kv("Login phone", s.phone) + kv("Login PIN", s.pin || "not recorded yet") +
+            kv("Categories", s.categories.map(function (c) { return c.name; }).join(", ") || "—") +
+            kv("About", s.about) +
+            "</div>";
+        }
+        h += "</div>";
+      });
+      return h;
+    }
+    function kv(k, v) { return "<span><b>" + esc(k) + ":</b>" + esc(v || "—") + "</span>"; }
+    function ownerAddStore() {
+      var name = document.getElementById("as-name").value.trim();
+      var phone = document.getElementById("as-phone").value.trim();
+      var pin = document.getElementById("as-pin").value;
+      if (!name || !phone || !pin) { flash("", "Store name, phone and PIN are required."); render(); return; }
+      if (DB.stores.some(function (x) { return x.phone === phone; })) { flash("", "That phone number is already registered."); render(); return; }
+      var s = { id: uid("st"), name: name, owner: "", area: "", address: "", phone: phone, pin: pin, whatsapp: phone, photo: null, about: "", hours: "", delivery: false, active: true, categories: [] };
+      DB.stores.push(s);
+      logEvent(s, "register", "Owner added store: " + name);
+      flash("Store “" + name + "” added. Give the owner the phone number and PIN to log in."); render();
+    }
+    function ownerVisit(id) { openStorePage(id); }
+    function ownerResetPin(id) {
+      var s = storeById(id);
+      var el = document.getElementById("app");
+      var cur = el.querySelector("[data-reset-for='" + id + "']");
+      if (cur) { cur.remove(); return; }
+      var div = document.createElement("div");
+      div.className = "card mb"; div.setAttribute("data-reset-for", id);
+      div.innerHTML = '<h3 class="sec" style="margin-top:0">Reset PIN — ' + esc(s.name) + '</h3><div class="flexrow"><input class="in" id="rp-pin" inputmode="numeric" placeholder="New PIN" style="flex:1;min-width:160px"><button class="btn" onclick="ownerDoResetPin(\'' + id + '\')">Set new PIN</button></div><p class="muted small">The store\'s current login ends; give them the new PIN.</p>';
+      el.insertBefore(div, el.children[3] || null);
+      div.scrollIntoView({ block: "center" });
+    }
+    function ownerDoResetPin(id) {
+      var s = storeById(id);
+      var pin = document.getElementById("rp-pin").value;
+      if (!pin) { flash("", "Enter a new PIN."); render(); return; }
+      s.pin = pin;
+      if (session.storeId === id) session.storeId = null;
+      logEvent(s, "pin", "Owner reset the login PIN of " + s.name);
+      flash("PIN for “" + s.name + "” is now " + pin + " — give it to the store owner."); render();
+    }
+    function ownerToggleActive(id) {
+      var s = storeById(id);
+      s.active = !s.active;
+      logEvent(s, "store", "Owner " + (s.active ? "reactivated" : "deactivated") + " store " + s.name);
+      flash(s.active ? "Store reactivated." : "Store deactivated — it no longer appears to customers."); render();
+    }
+    function ownerDeleteStore(id) {
+      var s = storeById(id);
+      DB.products = DB.products.filter(function (p) { return p.storeId !== id; });
+      DB.stores = DB.stores.filter(function (x) { return x.id !== id; });
+      if (session.storeId === id) session.storeId = null;
+      if (s) logEvent(null, "store", "Owner deleted store " + s.name + " and all its products");
+      flash("Store deleted."); render();
+    }
+    function ownerProducts() {
+      if (!DB.products.length) return '<div class="card empty"><div class="big">No products yet</div><div>Products from all stores will appear here.</div></div>';
+      var h = '<div class="card"><div class="tblwrap"><table class="tbl"><tr><th>Photo</th><th>Product</th><th>Store</th><th>Category</th><th>Price</th><th>Stock</th></tr>';
+      DB.products.forEach(function (p) {
+        var s = storeById(p.storeId);
+        h += "<tr><td>" + (p.photo ? '<img class="thumb" src="' + p.photo + '" alt="">' : '<span class="thumb-empty">🧺</span>') + "</td>" +
+          "<td><b>" + esc(p.name) + "</b></td><td>" + esc(s ? s.name : "—") + "</td><td>" + esc(p.category || "—") + "</td>" +
+          "<td><b>" + fmtPrice(p) + "</b></td><td>" + esc(p.stock) + "</td></tr>";
+      });
+      return h + "</table></div></div>";
+    }
+    function ownerLog() {
+      if (!DB.events.length) return '<div class="card empty"><div class="big">No actions yet</div><div>Registrations, logins, product and settings changes will be listed here.</div></div>';
+      var h = '<div class="card"><div class="loglist">';
+      DB.events.forEach(function (e) {
+        h += '<div class="logrow"><span class="t">' + timeStr(e.ts) + '</span><span style="flex:1">' + esc(e.text) + '</span><span class="pill grey">' + esc(e.type) + "</span></div>";
+      });
+      return h + "</div></div>";
+    }
+
+    /* ================= render root ================= */
+    function render() {
+      renderTop();
+      var app = document.getElementById("app");
+      document.documentElement.lang = ui.lang;
+      var h = "";
+      if (ui.view === "directory") h = renderDirectory();
+      else if (ui.view === "store") h = renderStorePage();
+      else if (ui.view === "storeLogin") h = renderStoreLogin();
+      else if (ui.view === "dash") h = renderDash();
+      else if (ui.view === "ownerGate") h = renderOwnerGate();
+      else if (ui.view === "owner") h = session.owner ? renderOwner() : renderOwnerGate();
+      app.innerHTML = h;
+      renderBasketBar();
+      wireQuickCat();
+    }
+    function wireQuickCat() {
+      var inp = document.getElementById("pf-newcat");
+      var btn = document.getElementById("pf-addcat");
+      if (inp && btn) inp.addEventListener("input", function () { btn.disabled = !inp.value.trim(); });
+    }
+    function initFromHash() {
+      var m = (location.hash || "").match(/store\/([A-Za-z0-9]+)/);
+      if (m) {
+        var s = storeById(m[1]);
+        if (s) { ui.view = "store"; ui.custStoreId = s.id; ui.basketStore = s.id; }
+      }
+    }
+    window.addEventListener("hashchange", function () {
+      var m = (location.hash || "").match(/store\/([A-Za-z0-9]+)/);
+      if (m && storeById(m[1])) { ui.view = "store"; ui.custStoreId = m[1]; if (ui.basketStore !== m[1]) { ui.basket = {}; ui.basketStore = m[1]; } render(); window.scrollTo(0, 0); }
+      else if (!location.hash && ui.view === "store") { ui.view = "directory"; render(); }
+    });
+    initFromHash();
+    render();
+    </script>
+  </body>
+</html>
